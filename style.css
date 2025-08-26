@@ -1,0 +1,173 @@
+/* Rules */
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Global */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: var(--f-normal);
+  color: var(--d-gray);
+}
+
+:root {
+  --f-normal: 'Montserrat', sans-serif;
+  
+  --d-gray: rgb(36, 38, 34);
+}
+
+/* Centralizar */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(255,252,247);
+}
+
+/* Container */ 
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  align-content: space-evenly;
+  
+  padding: 15px;
+  border: 1px solid black;
+  box-shadow: 0px 0px 5px rgba(0,0,0,0.2), inset 0px 0px 5px rgba(0,0,0,0.2);
+  border-radius: 5px;
+  height: clamp(150px, 30vh, 400px);
+  width: clamp(300px, 45vw, 700px);
+  background: white;
+  text-align: center;
+}
+
+/* Header */
+.header * {
+  margin-block: 5px;
+}
+
+.header h1 {
+  font-size: clamp(2.2em, 5vw, 3.5em);
+}
+
+.header p {
+  font-size: clamp(1em, 2vw, 1.5em);
+}
+
+/* Calculator */ 
+.calculator input {
+  display: block;
+  margin: 5px auto;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0px 0px 3px rgba(0,0,0,0.2);
+  border: var(--d-gray);
+  transition: .3s ease-in-out;
+}
+
+.calculator input:focus {
+  outline: none;
+  transform: scale(1.1);
+}
+
+
+/* Button */
+button {
+  width: 70px;
+  height: 30px;
+  font-size: 0.6em;
+  position: relative;
+  background: none;
+  outline: none;
+  border: none;
+  transition: .2s;
+  font-weight: 400;
+  margin-top: 5px;
+}
+
+.top {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  font-size: 14px;
+  color: rgb(36, 38, 34);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8mm;
+  outline: 2px solid rgb(36, 38, 34);
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+  font-weight: 400;
+  z-index: 2;
+}
+
+.bottom {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgb(208,208,208);
+  border-radius: 8mm;
+  outline: 2px solid rgb(36, 38, 34);
+  z-index: 1;
+  transition: .2s;
+}
+
+.bottom::before {
+  position: absolute;
+  content: "";
+  width: 2px;
+  height: 9px;
+  background: rgb(36, 38, 34);
+  bottom: 0px;
+  left: 15%;
+  z-index: -1;
+}
+
+.bottom::after {
+  position: absolute;
+  content: "";
+  width: 2px;
+  height: 9px;
+  background: rgb(36, 38, 34);
+  bottom: 0px;
+  right: 15%;
+  z-index: -1;
+}
+
+button::before {
+  position: absolute;
+  content: "";
+  width: calc(100% + 2px);
+  height: 100%;
+  background: rgb(140, 140, 140);
+  top: 9px;
+  left: -1px;
+  border-radius: 8mm;
+  outline: 2px solid rgb(36, 38, 34);
+  z-index: 0;
+}
+
+.top::before {
+  position: absolute;
+  content: "";
+  width: 15px;
+  height: 100%;
+  background: rgba(0,0,0,0.1);
+  transform: skewX(30deg);
+  left: -20px;
+  transition: .25s;
+}
+
+button:active .top::before {
+  left: calc(100% + 20px);
+}
+
+button:active .top {
+  transform: translateY(6px);
+}
